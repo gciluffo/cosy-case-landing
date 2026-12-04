@@ -1,3 +1,5 @@
+import { APP_STORE_URL } from "@/utils/getStoreUrl";
+
 const REVIEWS = [
   {
     author: "ellebooklover",
@@ -72,18 +74,22 @@ export default function AppReviews() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 mb-4">
-            <StarRating rating={5} />
-            <span className="text-sm font-semibold text-text-secondary">
-              4.8 on the App Store
-            </span>
-          </div>
           <h2
             className="text-3xl sm:text-4xl lg:text-5xl font-bold text-text-primary"
             style={{ fontFamily: "var(--font-heading)" }}
           >
             What readers are saying
           </h2>
+          <a
+            href={APP_STORE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-block text-sm font-semibold"
+          >
+            <span className="underline decoration-orange underline-offset-4">
+              See reviews on the App Store
+            </span>
+          </a>
         </div>
 
         {/* Review cards — flex-wrap so the last row is centered */}
