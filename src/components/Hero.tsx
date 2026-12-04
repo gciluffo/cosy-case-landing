@@ -394,6 +394,9 @@ const M_PAD_X = 30;
 const M_SHELF1_SPINES = SPINES.slice(0, 15);
 const M_SHELF2_SPINES = SPINES.slice(12, 24);
 const M_SHELF2_DELAY = M_SHELF1_SPINES.length * 65 + 100;
+const MOBILE_SPINES = new Set(
+  [...M_SHELF1_SPINES, ...M_SHELF2_SPINES].map((spine) => spine.file),
+);
 
 interface ShelfRowsProps {
   shelf1Spines: (typeof SPINES)[number][];
@@ -447,7 +450,8 @@ function ShelfRows({
                   alt=""
                   width={displayW}
                   height={scaledH}
-                  loading="eager"
+                  // Lazy loading skips desktop-only spines when their shelf is hidden on mobile.
+                  loading={MOBILE_SPINES.has(spine.file) ? "eager" : "lazy"}
                   fetchPriority="low"
                   className="wave-spine shrink-0 select-none self-end"
                   style={{
