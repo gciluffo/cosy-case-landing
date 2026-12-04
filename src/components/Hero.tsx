@@ -442,7 +442,8 @@ function ShelfRows({
               return (
                 <Image
                   key={spine.file}
-                  src={`/spines/${spine.file}`}
+                  // Static export serves these WebPs as-is, sized for up to 3× the desktop display height.
+                  src={`/spines/hero/${spine.file.replace(/\.jpg$/, ".webp")}`}
                   alt=""
                   width={displayW}
                   height={scaledH}
