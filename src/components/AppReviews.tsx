@@ -11,7 +11,7 @@ const REVIEWS = [
     platform: "App Store",
     rating: 5,
     title: "My Fav Book Tracking App",
-    body: "I have finally found it! This app is the one app I use for all my book tracking lists, TBR, Read and Wishlist. It's easy to use. Super cute and no hidden charges or in App purchases. I can personalize it to my liking. Love it.",
+    body: "I have finally found it! This app is the one app I use for all my book tracking lists, TBR, Read and Wishlist. It's easy to use.",
   },
   {
     author: "LC!16",

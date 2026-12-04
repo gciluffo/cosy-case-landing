@@ -7,6 +7,10 @@ export type Faq = {
 
 export const FAQS: Faq[] = [
   {
+    q: "Is CosyCase free to use?",
+    a: "CosyCase is free to download on iPhone, iPad, and Android. You can build a digital bookshelf and track your reading without a subscription. Optional purchases can unlock shelf styles and decorations, and the Pro subscription raises monthly limits for bookshelf scans and custom spine art.",
+  },
+  {
     q: "Can I scan my physical bookshelf to make a digital bookshelf?",
     a: "Yes. In CosyCase, open Add Books and choose Bulk Scan. Take or upload a well-lit photo with the spines facing the camera. Review the suggested matches and choose which books to add. If a book is missed, you can search by title or author.",
   },
