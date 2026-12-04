@@ -86,6 +86,7 @@ export default function FeaturedBookshelves({
       <Head>
         <title>{SEO_TITLE}</title>
         <meta name="description" content={SEO_DESCRIPTION} />
+        <meta name="robots" content="max-image-preview:large" />
         <link rel="canonical" href={CANONICAL_URL} />
 
         {/* Open Graph */}

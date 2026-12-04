@@ -37,6 +37,7 @@ export default function DigitalBookshelfGuide() {
       <Head>
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
+        <meta name="robots" content="max-image-preview:large" />
         <meta name="author" content={AUTHOR} />
         <link rel="canonical" href={CANONICAL_URL} />
         <meta property="og:type" content="article" />
