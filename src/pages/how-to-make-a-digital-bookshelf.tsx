@@ -14,10 +14,20 @@ import shareShelf from "../../public/screenshots/step-5.webp";
 const SITE_URL = "https://cosycases.com";
 const CANONICAL_URL = `${SITE_URL}/how-to-make-a-digital-bookshelf/`;
 const HEADING = "How to Make a Digital Bookshelf for the Books You Own";
-const TITLE = "How to Make a Digital Bookshelf | CosyCase";
+const TITLE = "How to Make a Digital Bookshelf in 5 Steps | CosyCase";
 const AUTHOR = "Griffin Ciluffo";
 const DESCRIPTION =
-  "Turn a photo of your books into a digital bookshelf with CosyCase, or add books by title. Then pick your spines, organize your reads, and share your shelf.";
+  "Scan a physical bookshelf or add books by title. Follow five illustrated steps to build a digital bookshelf with real book spines and share it with friends.";
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: HEADING,
+  description: DESCRIPTION,
+  mainEntityOfPage: CANONICAL_URL,
+  author: { "@type": "Person", name: AUTHOR },
+  image: `${SITE_URL}/screenshots/step-3.webp`,
+};
+
 const appScreenClass = "mx-auto block h-auto w-full max-w-72";
 const photoClass = "mx-auto block h-auto w-full max-w-72 rounded-xl";
 
@@ -42,6 +52,10 @@ export default function DigitalBookshelfGuide() {
           property="og:image"
           content={`${SITE_URL}/og-image.png`}
           key="og:image"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
         />
       </Head>
       <div
@@ -256,7 +270,7 @@ function GuideArticle() {
               className={appScreenClass}
             />
             <figcaption className="mx-auto mt-3 max-w-72 text-sm leading-relaxed text-charcoal">
-              Keep up to date with your friends' shelves.
+              Keep up to date with your friends&rsquo; shelves.
             </figcaption>
           </figure>
         }
