@@ -85,12 +85,11 @@ function GuideArticle() {
           {HEADING}
         </h1>
         <p className="mt-5 max-w-[65ch] text-lg leading-relaxed text-charcoal">
-          If you are like me you have a lot of ebooks and scattered physical
-          books around your home and you want to visualize all your books in one
-          place. Start with a photo of one shelf or search for your books by
-          title. CosyCase turns that list into a shelf you can arrange by the
-          spine, just like a real bookshelf. You can put paperbacks, ebooks, and
-          even the library books you want to remember on the same shelf.
+          To make a digital bookshelf in CosyCase, scan a shelf photo, search
+          for books by title, or import a Goodreads or StoryGraph CSV. Add the
+          books to a shelf, pick their spine images, and arrange them in
+          whatever order you like. Paperbacks, ebooks, and library books can
+          sit side by side.
         </p>
         <p className="mt-5 text-sm font-medium text-charcoal">By {AUTHOR}</p>
         <nav aria-label="Choose how to start" className="mt-6 text-charcoal">
