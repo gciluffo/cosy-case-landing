@@ -34,6 +34,8 @@ const softwareApplicationSchema = {
   applicationCategory: "LifestyleApplication",
   operatingSystem: "iOS, Android",
   url: SITE_URL,
+  mainEntityOfPage: `${SITE_URL}/`,
+  image: `${SITE_URL}/screenshots/bookshelf-search-preview.webp`,
   downloadUrl: [APP_STORE_URL, PLAY_STORE_URL],
   offers: {
     "@type": "Offer",
@@ -66,8 +68,8 @@ export default function Home({
       <Head>
         <title>{SEO_TITLE}</title>
         <meta name="description" content={SEO_DESCRIPTION} />
+        <meta name="robots" content="max-image-preview:large" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" href="/favicon.ico" />
         <link rel="canonical" href={`${SITE_URL}/`} />
 
         {/* Open Graph */}
