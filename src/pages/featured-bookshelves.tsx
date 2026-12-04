@@ -12,9 +12,9 @@ import type { GetStaticProps, InferGetStaticPropsType } from "next";
 
 const SITE_URL = "https://cosycases.com";
 const CANONICAL_URL = `${SITE_URL}/featured-bookshelves/`;
-const SEO_TITLE = "Featured Bookshelves – CosyCase Reader Shelves";
+const SEO_TITLE = "Digital Bookshelf Ideas: Real Examples | CosyCase";
 const SEO_DESCRIPTION =
-  "Browse real digital bookshelves built by CosyCase readers — full shelf layouts, real spines, and cosy reading corners.";
+  "Explore digital bookshelf ideas from CosyCase readers, from stacked fantasy series to floating shelves filled with real book spines and playful decorations.";
 const OG_IMAGE = `${SITE_URL}/og-image.png`;
 
 const collectionPageSchema = {
@@ -76,6 +76,11 @@ function EmptyState() {
 export default function FeaturedBookshelves({
   shelves,
 }: InferGetStaticPropsType<typeof getStaticProps>) {
+  const [firstShelf] = shelves;
+  const primaryImageOfPage = firstShelf
+    ? `${SITE_URL}/featured-bookshelves/${encodeURIComponent(firstShelf.file)}`
+    : undefined;
+
   return (
     <>
       <Head>
@@ -106,7 +111,10 @@ export default function FeaturedBookshelves({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(collectionPageSchema),
+            __html: JSON.stringify({
+              ...collectionPageSchema,
+              primaryImageOfPage,
+            }),
           }}
         />
       </Head>
@@ -124,8 +132,9 @@ export default function FeaturedBookshelves({
               Featured Bookshelves
             </h1>
             <p className="max-w-2xl mx-auto text-base sm:text-lg text-text-secondary leading-relaxed">
-              Real shelves built by CosyCase readers. Browse the spines, styles,
-              and arrangements for a little inspiration for your own.
+              Get digital bookshelf ideas from CosyCase readers. Try stacking a
+              favourite series, lining up real spines on floating shelves, or
+              tucking a little decoration at the end of a row.
             </p>
           </header>
 
