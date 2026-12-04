@@ -226,7 +226,7 @@ export default function BookshelfShowcase() {
                         fill
                         className="object-cover object-top"
                         sizes="280px"
-                        priority={i === 0}
+                        loading="lazy"
                       />
                     </div>
                   ))}

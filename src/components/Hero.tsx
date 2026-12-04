@@ -448,6 +448,7 @@ function ShelfRows({
                   width={displayW}
                   height={scaledH}
                   loading="eager"
+                  fetchPriority="low"
                   className="wave-spine shrink-0 select-none self-end"
                   style={{
                     width: displayW,
@@ -532,6 +533,7 @@ export default function Hero() {
               alt="Download on the App Store"
               width={130}
               height={43}
+              loading="eager"
             />
           </a>
           <a
@@ -546,6 +548,7 @@ export default function Hero() {
               alt="Get it on Google Play"
               width={146}
               height={43}
+              loading="eager"
             />
           </a>
         </div>
