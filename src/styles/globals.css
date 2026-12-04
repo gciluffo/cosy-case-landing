@@ -118,7 +118,7 @@ html {
 }
 
 .marquee:hover,
-.marquee:focus-within {
+.featured-shelves-link:focus-within .marquee {
   animation-play-state: paused;
 }
 
