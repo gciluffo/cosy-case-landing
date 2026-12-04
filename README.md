@@ -1,7 +1,7 @@
-# Deploy steps
+# Deploy
 
-1. Uploads all files to s3 bucket
-2. Go to cloud front. Create invalidation with /\*
+See [AWS deployment instructions](docs/aws-deployment.md) for the verified live
+resources, static build, S3 upload dry run, CloudFront invalidation, and checks.
 
 ## Update the digital bookshelf guide photos
 

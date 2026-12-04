@@ -136,6 +136,15 @@ The page deliberately alternates warm surfaces for visual rhythm. Do not flatten
 
 ---
 
+## Deployment
+
+Follow `docs/aws-deployment.md` for verified AWS resources and repeat deploys.
+Publish only when requested. Build and upload `out/`, not the repository; preview
+the S3 sync first, then invalidate CloudFront. Do not recreate infrastructure or
+change DNS for content updates.
+
+---
+
 ## Common Pitfalls
 
 - **Never use pure white** (`bg-white`, `#fff`, `rgb(255 255 255)`) for any surface — use `surface-0` or `surface-50`
