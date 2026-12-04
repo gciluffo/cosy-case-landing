@@ -466,8 +466,6 @@ function ShelfRows({
 }
 
 export default function Hero() {
-  const titleDelay = D_SHELF2_DELAY + SHELF2_SPINES.length * 65 + 200;
-
   return (
     <section
       className="relative flex flex-col items-center justify-center overflow-hidden"
@@ -512,25 +510,16 @@ export default function Hero() {
       {/* ── Title ──────────────────────────────────────────────────────── */}
       <div className="mt-8 sm:mt-10 text-center px-4">
         <h1
-          className="hero-title text-3xl sm:text-5xl lg:text-6xl font-bold text-[rgb(36_36_33)] leading-tight"
-          style={{
-            fontFamily: "var(--font-heading)",
-            animationDelay: `${titleDelay}ms`,
-          }}
+          className="text-3xl sm:text-5xl lg:text-6xl font-bold text-[rgb(36_36_33)] leading-tight"
+          style={{ fontFamily: "var(--font-heading)" }}
         >
           A digital bookshelf for every book you love.
         </h1>
-        <p
-          className="hero-title mt-3 text-sm sm:text-base text-[rgb(139_138_134)] tracking-wide"
-          style={{ animationDelay: `${titleDelay + 250}ms` }}
-        >
+        <p className="mt-3 text-sm sm:text-base text-[rgb(139_138_134)] tracking-wide">
           See your books lined up by their real spines. Make a shelf for what
           you own, what you&rsquo;ve read, or what you want to read next.
         </p>
-        <div
-          className="hero-title mt-6 flex items-center justify-center gap-3 flex-wrap"
-          style={{ animationDelay: `${titleDelay + 450}ms` }}
-        >
+        <div className="mt-6 flex items-center justify-center gap-3 flex-wrap">
           <a
             href="https://apps.apple.com/app/apple-store/id6747253733"
             target="_blank"

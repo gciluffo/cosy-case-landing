@@ -104,9 +104,7 @@ Always use these exact URLs. Also exported from `src/utils/getStoreUrl.ts`.
 
 Defined in `src/styles/globals.css`:
 
-- `.wave-spine` — `waveSettle` keyframe: staggered bounce-settle for Hero spine images
-- `.hero-title` — `fadeInUp` keyframe: used on hero headline, subheadline, and store badges (each with an increasing `animationDelay`)
-- `.hero-scroll-cue` — `fadeInUp` with 2s delay
+- `.wave-spine` — `waveSettle` keyframe: staggered bounce-settle for Hero spine images, disabled under `prefers-reduced-motion`
 - `.marquee` — `marquee` keyframe: seamless -50% horizontal loop for FeaturedShelvesRail; pauses on hover/focus, disabled under `prefers-reduced-motion`
 
 ---

@@ -120,13 +120,10 @@ Be consistent with the surrounding code.
 
 | Class              | Keyframe                                    | Usage                                                                   |
 | ------------------ | ------------------------------------------- | ----------------------------------------------------------------------- |
-| `.wave-spine`      | `waveSettle` — bounce-settle with overshoot | Applied to each Hero spine image; staggered via inline `animationDelay` |
-| `.hero-title`      | `fadeInUp` — 0.7s ease-out from 16px below  | Hero headline, subheadline, store badges — each with increasing delay   |
-| `.hero-scroll-cue` | `fadeInUp` — 0.6s, 2s delay                 | Scroll-down indicator at bottom of Hero                                 |
+| `.wave-spine`      | `waveSettle` — bounce-settle with overshoot | Staggered on each Hero spine; disabled under `prefers-reduced-motion`     |
 | `.marquee`         | `marquee` — translateX 0 → -50%, linear loop | FeaturedShelvesRail; pauses on hover/focus, disabled under `prefers-reduced-motion` (falls back to a horizontal scroller) |
 
-Spine animation delay formula: `index * 55ms` (gives a left-to-right wave).
-Hero text stagger: title at `Xms`, subheadline at `X+250ms`, badges at `X+450ms`.
+Spines start `65ms` apart for a left-to-right wave. Hero text and store badges do not wait for the animation.
 
 ---
 
