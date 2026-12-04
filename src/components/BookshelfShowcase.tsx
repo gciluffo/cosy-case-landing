@@ -5,11 +5,11 @@ import { useState, useEffect, useRef } from "react";
 const FEATURES = [
   {
     label: "Your Shelf",
-    heading: "Your books, brought to life",
-    body: "Add any book and watch it appear with its real spine on your shelf. Track what you're reading, what you've finished, and what's up next — all in one view.",
+    heading: "A book tracker that looks like your bookshelf",
+    body: "See your books lined up by their spines, keep a reading log, and build a to-be-read (TBR) shelf for what you want to pick up next.",
     bullets: [
-      "Create bookshelves for each occasion — read, currently reading, want to read, etc.",
-      "Track reading, finished, and want-to-read lists",
+      "Mark books as currently reading, finished, or want to read",
+      "Revisit finished books in your reading history",
       "Arrange books in any order you like",
     ],
     screenshot: "/screenshots/bookshelf.webp",
