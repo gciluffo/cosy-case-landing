@@ -123,6 +123,11 @@ function GuideArticle() {
                 Build an ebook shelf without scanning
               </a>
             </li>
+            <li>
+              <a href="#import-a-reading-list">
+                Import a Goodreads or StoryGraph CSV
+              </a>
+            </li>
           </ul>
         </nav>
       </header>
@@ -203,11 +208,28 @@ function GuideArticle() {
           too. CosyCase tracks the titles; it doesn&rsquo;t import the ebook or
           audio files themselves.
         </p>
+        <h3
+          id="import-a-reading-list"
+          className="mt-6 mb-2 scroll-mt-20 text-xl font-semibold text-text-primary"
+        >
+          Import books from Goodreads or StoryGraph
+        </h3>
         <p>
-          Already tracking your reading in Goodreads or StoryGraph? Export your
-          list as a CSV and use the file import option in{" "}
-          <strong>Add Books</strong>. Once the books are in your library, add
-          the ones you want to a shelf.
+          <strong>Goodreads:</strong> On the Goodreads website, open{" "}
+          <strong>My Books</strong>, then <strong>Import and export</strong>{" "}
+          under Tools. Choose <strong>Export Library</strong> and download the
+          CSV when it&rsquo;s ready.
+        </p>
+        <p>
+          <strong>StoryGraph:</strong> Open <strong>Manage Account</strong> and
+          request a library export. Download the CSV when it&rsquo;s ready.
+        </p>
+        <p>
+          In CosyCase, open <strong>Add Books</strong>, choose the file import
+          option, and select the downloaded CSV. Check the titles and reading
+          statuses in your library, then add the books you want to a digital
+          shelf. For example, put your next few reads on a to-be-read shelf
+          instead of moving your entire list onto one shelf.
         </p>
       </GuideStep>
       <GuideStep
