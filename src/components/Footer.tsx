@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Link from "next/link";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -6,21 +6,11 @@ export default function Footer() {
     <footer className="bg-[rgb(17_16_14)] text-white py-6">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
-          <a href="#" className="flex items-center gap-2">
-            {/* <Image
-              src="/mascot.webp"
-              alt="CosyCase mascot"
-              width={24}
-              height={24}
-              className="rounded"
-            /> */}
-            {/* <span
-              className="text-sm font-bold"
-              style={{ fontFamily: "var(--font-heading)" }}
-            >
-              CosyCase
-            </span> */}
-          </a>
+          <Link href="/faq/" className="text-xs">
+            <span className="text-text-inverse underline decoration-orange underline-offset-4">
+              CosyCase FAQ
+            </span>
+          </Link>
           <p className="text-xs text-[rgb(139_138_134)]">
             © {year} CosyCase. All rights reserved.
           </p>
