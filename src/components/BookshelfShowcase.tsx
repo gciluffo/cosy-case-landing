@@ -17,15 +17,15 @@ const FEATURES = [
   },
   {
     label: "Spines",
-    heading: "Every book deserves a cozy spine",
-    body: "Upload a photo of your real book or let AI generate a unique spine design in seconds. Every book deserves its place on your shelf — even the rare ones.",
+    heading: "Real book spines, not just covers",
+    body: "Arrange your books spine-out, like a shelf at home. If you have a favourite edition, use a matching spine so it looks like the copy you actually own.",
     bullets: [
-      "Upload your own real book spine photos, automatically cropped and optimized",
-      "We have over 40 thousand spine images and counting",
-      "AI-generated art tailored to genre and title",
+      "Choose from available book spine images",
+      "Photograph your own copy and let CosyCase crop the spine",
+      "Generate custom spine art with AI if you don't have a photo",
     ],
     screenshot: "/screenshots/create-spine.webp",
-    alt: "CosyCase AI spine creation",
+    alt: "Custom book spine preview for Project Hail Mary with gold artwork and an astronaut",
   },
   {
     label: "Bulk Import",
