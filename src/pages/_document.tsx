@@ -9,13 +9,6 @@ export default function Document() {
         {/* Web app metadata for iOS */}
         <meta name="apple-mobile-web-app-title" content="CosyCase" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
-        {/* Preconnect to Google Fonts origin for faster font loading */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
         {/* Favicon and Apple Touch Icon */}
         <link
           rel="apple-touch-icon"
