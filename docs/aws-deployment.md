@@ -95,15 +95,17 @@ change unchanged objects' metadata.
 ### 3. Verify
 
 ```bash
-curl -fsS "https://$domain/" | grep -F '<title>CosyCase'
-curl -fsS "https://$domain/faq/" | grep -F 'https://cosycases.com/faq'
+curl -fsS "https://$domain/" | grep -oE '<title([[:space:]][^>]*)?>CosyCase[^<]*</title>'
+curl -fsS "https://$domain/faq/" | grep -oE '<link[^>]*rel="canonical"[^>]*>' \
+  | grep -F "href=\"https://$domain/faq/\""
 curl -fsS "https://$domain/robots.txt"
 curl -fsSI "https://$domain/og-image.png"
 curl -sSI "http://$domain/"
 ```
 
-Check that `/faq/` contains its own canonical URL (not the homepage fallback),
-`robots.txt` is text, the OG image is `image/png`, and HTTP redirects to HTTPS.
+The title check allows attributes added by Next.js. The FAQ check requires its
+own canonical tag so the homepage fallback cannot pass. Confirm that `robots.txt`
+is text, the OG image is `image/png`, and HTTP redirects to HTTPS.
 Also check any changed page's content and referenced assets, including a hashed
 JS/CSS URL from the deployed HTML when application code changed.
 
