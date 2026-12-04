@@ -524,7 +524,10 @@ export default function Hero() {
           See your books lined up by their real spines. Free to download on
           iPhone, iPad, and Android.
         </p>
-        <div className="mt-6 flex items-center justify-center gap-3 flex-wrap">
+        <div
+          id="download"
+          className="mt-6 flex scroll-mt-20 items-center justify-center gap-3 flex-wrap"
+        >
           <a
             href="https://apps.apple.com/app/apple-store/id6747253733"
             target="_blank"
