@@ -64,13 +64,14 @@ npm ci
 npm run lint
 npm test
 npm run build
-test -f out/index.html
-test -f out/faq/index.html
+npm run check:export
 aws s3 sync out/ "s3://$bucket/" --region us-east-2 \
   --cache-control 'public,max-age=300' --dryrun
 ```
 
-Review the dry run. Upload the **contents of `out/`**, not `src/`, `public/`,
+The export check verifies that sitemap URLs resolve to their own indexable HTML
+and that the homepage CSS was compiled. Review the dry run. Upload the
+**contents of `out/`**, not `src/`, `public/`,
 `.next/`, or the repository. Never upload credentials or local environment files.
 Do not use `--delete` by default: old hashed assets may still be referenced by
 cached pages or open tabs. Removing stale files is a separate, reviewed operation.
