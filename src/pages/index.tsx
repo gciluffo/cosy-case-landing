@@ -17,6 +17,7 @@ import { faqSchema } from "@/utils/faq";
 import type { GetStaticProps, InferGetStaticPropsType } from "next";
 
 const SITE_URL = "https://cosycases.com";
+const CANONICAL_URL = `${SITE_URL}/`;
 const APP_STORE_URL = "https://apps.apple.com/app/apple-store/id6747253733";
 const PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=com.gciluffo.cosycase";
@@ -33,8 +34,8 @@ const softwareApplicationSchema = {
   description: SEO_DESCRIPTION,
   applicationCategory: "LifestyleApplication",
   operatingSystem: "iOS, Android",
-  url: SITE_URL,
-  mainEntityOfPage: `${SITE_URL}/`,
+  url: CANONICAL_URL,
+  mainEntityOfPage: CANONICAL_URL,
   image: `${SITE_URL}/screenshots/bookshelf-search-preview.webp`,
   downloadUrl: [APP_STORE_URL, PLAY_STORE_URL],
   offers: {
@@ -48,7 +49,8 @@ const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "CosyCase",
-  url: SITE_URL,
+  alternateName: "Cosy Case",
+  url: CANONICAL_URL,
 };
 
 export const getStaticProps = (async () => {
@@ -70,7 +72,7 @@ export default function Home({
         <meta name="description" content={SEO_DESCRIPTION} />
         <meta name="robots" content="max-image-preview:large" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="canonical" href={`${SITE_URL}/`} />
+        <link rel="canonical" href={CANONICAL_URL} />
 
         {/* Open Graph */}
         <meta property="og:type" content="website" />
@@ -81,7 +83,7 @@ export default function Home({
           content={SEO_DESCRIPTION}
           key="og:description"
         />
-        <meta property="og:url" content={SITE_URL} />
+        <meta property="og:url" content={CANONICAL_URL} />
         <meta property="og:image" content={OG_IMAGE} key="og:image" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
