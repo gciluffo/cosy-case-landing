@@ -521,8 +521,8 @@ export default function Hero() {
           A digital bookshelf for every book you love.
         </h1>
         <p className="mt-3 text-sm sm:text-base text-[rgb(139_138_134)] tracking-wide">
-          See your books lined up by their real spines. Make a shelf for what
-          you own, what you&rsquo;ve read, or what you want to read next.
+          See your books lined up by their real spines. Free to download on
+          iPhone, iPad, and Android.
         </p>
         <div className="mt-6 flex items-center justify-center gap-3 flex-wrap">
           <a

@@ -24,7 +24,7 @@ const PLAY_STORE_URL =
 
 const SEO_TITLE = "CosyCase – Digital Bookshelf & Book Tracker App";
 const SEO_DESCRIPTION =
-  "Build and share a digital bookshelf with real book spines. Scan your shelves, log finished books, and keep a to-be-read list with CosyCase for iOS and Android.";
+  "Build a digital bookshelf with real book spines. Free to download on iOS and Android. Scan your shelves, log finished books, and keep a to-be-read list.";
 const OG_IMAGE = `${SITE_URL}/og-image.png`;
 
 const softwareApplicationSchema = {
