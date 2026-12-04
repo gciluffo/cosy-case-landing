@@ -190,12 +190,12 @@ export default function BookshelfShowcase() {
               );
             })}
             <p className="px-6 pt-4 text-sm text-charcoal">
-              Ready to scan your shelves?{" "}
+              Starting with the books you own?{" "}
               <Link
-                href="/how-to-make-a-digital-bookshelf/"
+                href="/how-to-make-a-digital-bookshelf/#scan-a-physical-shelf"
                 className="font-semibold underline decoration-orange decoration-2 underline-offset-4"
               >
-                Learn how to make a digital bookshelf
+                See how to scan a bookshelf from a photo
               </Link>
               .
             </p>

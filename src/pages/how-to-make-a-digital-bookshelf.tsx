@@ -106,7 +106,7 @@ function GuideArticle() {
                   e.currentTarget.style.color = "";
                 }}
               >
-                Scan a physical shelf
+                Scan a bookshelf from a photo
               </a>
             </li>
             <li>
@@ -172,20 +172,24 @@ function GuideArticle() {
           id="scan-a-physical-shelf"
           className="mb-2 scroll-mt-20 text-xl font-semibold text-text-primary"
         >
-          Scan a physical shelf
+          Scan a bookshelf from a photo
         </h3>
         <p>
-          In CosyCase, open <strong>Add Books</strong> and choose Bulk Scan.
-          Take a photo or select one from your camera roll. For better matches,
-          shoot straight on with the spines well lit and their titles visible.
-          If a bookcase is crowded or the print is hard to read, try one row at
-          a time.
+          In CosyCase, open <strong>Add Books</strong> and choose{" "}
+          <strong>Bulk Scan</strong>. Take a photo or pick one from your camera
+          roll. For a tall or crowded bookcase, start with one row and get close
+          enough that you can read the smallest titles in the photo.
         </p>
         <p>
-          Review the suggested matches, select the books you want, and choose
-          the shelf to add them to. If the scan misses a book or suggests the
-          wrong one, leave it out and search for it by title or author. Shelf
-          scans have usage limits.
+          Hold your phone level with the shelf and move anything hiding the
+          lettering. If you see glare on glossy spines, turn off the flash and
+          light the shelf from the side instead.
+        </p>
+        <p>
+          Check the titles and authors in the suggested matches. Select the
+          books you want, then choose which digital shelf to add them to. If a
+          title is missing or the wrong book comes up, skip it and search by
+          title or author instead. Shelf scans have usage limits.
         </p>
         <h3
           id="build-an-ebook-shelf"
