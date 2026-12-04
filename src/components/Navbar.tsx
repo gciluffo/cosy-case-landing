@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { getStoreUrl } from "@/utils/getStoreUrl";
 import Link from "next/link";
-import { useState, useEffect, useSyncExternalStore } from "react";
+import { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import { useRouter } from "next/router";
 
 const NAV_LINKS = [
@@ -16,6 +16,7 @@ const subscribeToUserAgent = () => () => {};
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [faqActive, setFaqActive] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const { pathname } = useRouter();
   const downloadUrl = useSyncExternalStore(
     subscribeToUserAgent,
@@ -39,7 +40,11 @@ export default function Navbar() {
   useEffect(() => {
     if (!menuOpen) return;
     const handler = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMenuOpen(false);
+      if (e.key !== "Escape") return;
+      if (document.activeElement?.closest("#mobile-nav")) {
+        menuButtonRef.current?.focus();
+      }
+      setMenuOpen(false);
     };
     document.addEventListener("keydown", handler);
     return () => document.removeEventListener("keydown", handler);
@@ -100,6 +105,7 @@ export default function Navbar() {
 
             {/* Hamburger — mobile only */}
             <button
+              ref={menuButtonRef}
               onClick={() => setMenuOpen((o) => !o)}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
@@ -150,6 +156,7 @@ export default function Navbar() {
       {/* Mobile dropdown — animated via grid-rows collapse */}
       <div
         id="mobile-nav"
+        inert={!menuOpen}
         className={`md:hidden grid transition-[grid-template-rows] duration-200 ease-out ${
           menuOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
         }`}
