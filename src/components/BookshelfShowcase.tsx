@@ -29,15 +29,15 @@ const FEATURES = [
   },
   {
     label: "Bulk Import",
-    heading: "Move your whole library in one snap",
-    body: "Take a photo of your physical bookshelf and CosyCase looks for the books it can recognize. Review the matches and import the ones you want together.",
+    heading: "A bookshelf scanner for your home library",
+    body: "Photograph a shelf and CosyCase suggests titles from the visible spines. Add several books to your digital bookshelf at once instead of looking up each title by hand.",
     bullets: [
-      "AI scans and identifies books from a photo",
-      "Select and bulk-import in seconds",
-      "Saves hours of manual entry",
+      "Take a shelf photo or choose one from your camera roll",
+      "Review the suggested titles and authors before importing",
+      "Choose which books to add and which digital shelf to put them on",
     ],
     screenshot: "/screenshots/bulk-import.webp",
-    alt: "CosyCase bulk import from shelf photo",
+    alt: "Bulk import screen showing matched titles next to the photographed book spines",
   },
   {
     label: "Community",
