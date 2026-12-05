@@ -14,10 +14,20 @@ import shareShelf from "../../public/screenshots/step-5.webp";
 const SITE_URL = "https://cosycases.com";
 const CANONICAL_URL = `${SITE_URL}/how-to-make-a-digital-bookshelf/`;
 const HEADING = "How to Make a Digital Bookshelf for the Books You Own";
-const TITLE = "How to Make a Digital Bookshelf | CosyCase";
+const TITLE = "How to Make a Digital Bookshelf in 5 Steps | CosyCase";
 const AUTHOR = "Griffin Ciluffo";
 const DESCRIPTION =
-  "Turn a photo of your books into a digital bookshelf with CosyCase, or add books by title. Then pick your spines, organize your reads, and share your shelf.";
+  "Scan a physical bookshelf or add books by title. Follow five illustrated steps to build a digital bookshelf with real book spines and share it with friends.";
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: HEADING,
+  description: DESCRIPTION,
+  mainEntityOfPage: CANONICAL_URL,
+  author: { "@type": "Person", name: AUTHOR },
+  image: `${SITE_URL}/screenshots/step-3.webp`,
+};
+
 const appScreenClass = "mx-auto block h-auto w-full max-w-72";
 const photoClass = "mx-auto block h-auto w-full max-w-72 rounded-xl";
 
@@ -27,6 +37,7 @@ export default function DigitalBookshelfGuide() {
       <Head>
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
+        <meta name="robots" content="max-image-preview:large" />
         <meta name="author" content={AUTHOR} />
         <link rel="canonical" href={CANONICAL_URL} />
         <meta property="og:type" content="article" />
@@ -42,6 +53,10 @@ export default function DigitalBookshelfGuide() {
           property="og:image"
           content={`${SITE_URL}/og-image.png`}
           key="og:image"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
         />
       </Head>
       <div
@@ -70,12 +85,11 @@ function GuideArticle() {
           {HEADING}
         </h1>
         <p className="mt-5 max-w-[65ch] text-lg leading-relaxed text-charcoal">
-          If you are like me you have a lot of ebooks and scattered physical
-          books around your home and you want to visualize all your books in one
-          place. Start with a photo of one shelf or search for your books by
-          title. CosyCase turns that list into a shelf you can arrange by the
-          spine, just like a real bookshelf. You can put paperbacks, ebooks, and
-          even the library books you want to remember on the same shelf.
+          To make a digital bookshelf in CosyCase, scan a shelf photo, search
+          for books by title, or import a Goodreads or StoryGraph CSV. Add the
+          books to a shelf, pick their spine images, and arrange them in
+          whatever order you like. Paperbacks, ebooks, and library books can
+          sit side by side.
         </p>
         <p className="mt-5 text-sm font-medium text-charcoal">By {AUTHOR}</p>
         <nav aria-label="Choose how to start" className="mt-6 text-charcoal">
@@ -92,7 +106,7 @@ function GuideArticle() {
                   e.currentTarget.style.color = "";
                 }}
               >
-                Scan a physical shelf
+                Scan a bookshelf from a photo
               </a>
             </li>
             <li>
@@ -107,6 +121,11 @@ function GuideArticle() {
                 }}
               >
                 Build an ebook shelf without scanning
+              </a>
+            </li>
+            <li>
+              <a href="#import-a-reading-list">
+                Import a Goodreads or StoryGraph CSV
               </a>
             </li>
           </ul>
@@ -158,20 +177,24 @@ function GuideArticle() {
           id="scan-a-physical-shelf"
           className="mb-2 scroll-mt-20 text-xl font-semibold text-text-primary"
         >
-          Scan a physical shelf
+          Scan a bookshelf from a photo
         </h3>
         <p>
-          In CosyCase, open <strong>Add Books</strong> and choose Bulk Scan.
-          Take a photo or select one from your camera roll. For better matches,
-          shoot straight on with the spines well lit and their titles visible.
-          If a bookcase is crowded or the print is hard to read, try one row at
-          a time.
+          In CosyCase, open <strong>Add Books</strong> and choose{" "}
+          <strong>Bulk Scan</strong>. Take a photo or pick one from your camera
+          roll. For a tall or crowded bookcase, start with one row and get close
+          enough that you can read the smallest titles in the photo.
         </p>
         <p>
-          Review the suggested matches, select the books you want, and choose
-          the shelf to add them to. If the scan misses a book or suggests the
-          wrong one, leave it out and search for it by title or author. Shelf
-          scans have usage limits.
+          Hold your phone level with the shelf and move anything hiding the
+          lettering. If you see glare on glossy spines, turn off the flash and
+          light the shelf from the side instead.
+        </p>
+        <p>
+          Check the titles and authors in the suggested matches. Select the
+          books you want, then choose which digital shelf to add them to. If a
+          title is missing or the wrong book comes up, skip it and search by
+          title or author instead. Shelf scans have usage limits.
         </p>
         <h3
           id="build-an-ebook-shelf"
@@ -185,11 +208,28 @@ function GuideArticle() {
           too. CosyCase tracks the titles; it doesn&rsquo;t import the ebook or
           audio files themselves.
         </p>
+        <h3
+          id="import-a-reading-list"
+          className="mt-6 mb-2 scroll-mt-20 text-xl font-semibold text-text-primary"
+        >
+          Import books from Goodreads or StoryGraph
+        </h3>
         <p>
-          Already tracking your reading in Goodreads or StoryGraph? Export your
-          list as a CSV and use the file import option in{" "}
-          <strong>Add Books</strong>. Once the books are in your library, add
-          the ones you want to a shelf.
+          <strong>Goodreads:</strong> On the Goodreads website, open{" "}
+          <strong>My Books</strong>, then <strong>Import and export</strong>{" "}
+          under Tools. Choose <strong>Export Library</strong> and download the
+          CSV when it&rsquo;s ready.
+        </p>
+        <p>
+          <strong>StoryGraph:</strong> Open <strong>Manage Account</strong> and
+          request a library export. Download the CSV when it&rsquo;s ready.
+        </p>
+        <p>
+          In CosyCase, open <strong>Add Books</strong>, choose the file import
+          option, and select the downloaded CSV. Check the titles and reading
+          statuses in your library, then add the books you want to a digital
+          shelf. For example, put your next few reads on a to-be-read shelf
+          instead of moving your entire list onto one shelf.
         </p>
       </GuideStep>
       <GuideStep
@@ -256,7 +296,7 @@ function GuideArticle() {
               className={appScreenClass}
             />
             <figcaption className="mx-auto mt-3 max-w-72 text-sm leading-relaxed text-charcoal">
-              Keep up to date with your friends' shelves.
+              Keep up to date with your friends&rsquo; shelves.
             </figcaption>
           </figure>
         }

@@ -5,11 +5,11 @@ import { useState, useEffect, useRef } from "react";
 const FEATURES = [
   {
     label: "Your Shelf",
-    heading: "Your books, brought to life",
-    body: "Add any book and watch it appear with its real spine on your shelf. Track what you're reading, what you've finished, and what's up next — all in one view.",
+    heading: "A book tracker that looks like your bookshelf",
+    body: "See your books lined up by their spines, keep a reading log, and build a to-be-read (TBR) shelf for what you want to pick up next.",
     bullets: [
-      "Create bookshelves for each occasion — read, currently reading, want to read, etc.",
-      "Track reading, finished, and want-to-read lists",
+      "Mark books as currently reading, finished, or want to read",
+      "Revisit finished books in your reading history",
       "Arrange books in any order you like",
     ],
     screenshot: "/screenshots/bookshelf.webp",
@@ -17,27 +17,27 @@ const FEATURES = [
   },
   {
     label: "Spines",
-    heading: "Every book deserves a cozy spine",
-    body: "Upload a photo of your real book or let AI generate a unique spine design in seconds. Every book deserves its place on your shelf — even the rare ones.",
+    heading: "Real book spines, not just covers",
+    body: "Arrange your books spine-out, like a shelf at home. If you have a favourite edition, use a matching spine so it looks like the copy you actually own.",
     bullets: [
-      "Upload your own real book spine photos, automatically cropped and optimized",
-      "We have over 40 thousand spine images and counting",
-      "AI-generated art tailored to genre and title",
+      "Choose from available book spine images",
+      "Photograph your own copy and let CosyCase crop the spine",
+      "Generate custom spine art with AI if you don't have a photo",
     ],
     screenshot: "/screenshots/create-spine.webp",
-    alt: "CosyCase AI spine creation",
+    alt: "Custom book spine preview for Project Hail Mary with gold artwork and an astronaut",
   },
   {
     label: "Bulk Import",
-    heading: "Move your whole library in one snap",
-    body: "Take a photo of your physical bookshelf and CosyCase looks for the books it can recognize. Review the matches and import the ones you want together.",
+    heading: "A bookshelf scanner for your home library",
+    body: "Photograph a shelf and CosyCase suggests titles from the visible spines. Add several books to your digital bookshelf at once instead of looking up each title by hand.",
     bullets: [
-      "AI scans and identifies books from a photo",
-      "Select and bulk-import in seconds",
-      "Saves hours of manual entry",
+      "Take a shelf photo or choose one from your camera roll",
+      "Review the suggested titles and authors before importing",
+      "Choose which books to add and which digital shelf to put them on",
     ],
     screenshot: "/screenshots/bulk-import.webp",
-    alt: "CosyCase bulk import from shelf photo",
+    alt: "Bulk import screen showing matched titles next to the photographed book spines",
   },
   {
     label: "Community",
@@ -190,12 +190,12 @@ export default function BookshelfShowcase() {
               );
             })}
             <p className="px-6 pt-4 text-sm text-charcoal">
-              Ready to scan your shelves?{" "}
+              Starting with the books you own?{" "}
               <Link
-                href="/how-to-make-a-digital-bookshelf/"
+                href="/how-to-make-a-digital-bookshelf/#scan-a-physical-shelf"
                 className="font-semibold underline decoration-orange decoration-2 underline-offset-4"
               >
-                Learn how to make a digital bookshelf
+                See how to scan a bookshelf from a photo
               </Link>
               .
             </p>
@@ -226,7 +226,7 @@ export default function BookshelfShowcase() {
                         fill
                         className="object-cover object-top"
                         sizes="280px"
-                        priority={i === 0}
+                        loading="lazy"
                       />
                     </div>
                   ))}

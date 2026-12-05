@@ -1,17 +1,28 @@
 import Image from "next/image";
 import { getStoreUrl } from "@/utils/getStoreUrl";
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import { useRouter } from "next/router";
 
 const NAV_LINKS = [
   { label: "Featured Bookshelves", href: "/featured-bookshelves" },
 ];
 
+const DOWNLOAD_FALLBACK = "/#download";
+const getServerDownloadUrl = () => DOWNLOAD_FALLBACK;
+// The user agent is fixed for the lifetime of the page.
+const subscribeToUserAgent = () => () => {};
+
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [faqActive, setFaqActive] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const { pathname } = useRouter();
+  const downloadUrl = useSyncExternalStore(
+    subscribeToUserAgent,
+    getStoreUrl,
+    getServerDownloadUrl,
+  );
 
   // Scroll-aware active state for the FAQ section
   useEffect(() => {
@@ -29,7 +40,11 @@ export default function Navbar() {
   useEffect(() => {
     if (!menuOpen) return;
     const handler = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMenuOpen(false);
+      if (e.key !== "Escape") return;
+      if (document.activeElement?.closest("#mobile-nav")) {
+        menuButtonRef.current?.focus();
+      }
+      setMenuOpen(false);
     };
     document.addEventListener("keydown", handler);
     return () => document.removeEventListener("keydown", handler);
@@ -90,6 +105,7 @@ export default function Navbar() {
 
             {/* Hamburger — mobile only */}
             <button
+              ref={menuButtonRef}
               onClick={() => setMenuOpen((o) => !o)}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
@@ -125,8 +141,8 @@ export default function Navbar() {
 
             {/* CTA — full text on sm+, shortened on mobile */}
             <a
-              href={getStoreUrl()}
-              target="_blank"
+              href={downloadUrl}
+              target={downloadUrl === DOWNLOAD_FALLBACK ? undefined : "_blank"}
               rel="noopener noreferrer"
               className="inline-flex items-center px-4 py-2 rounded-full bg-orange text-white text-sm font-semibold hover:bg-[rgb(190_100_30)] transition-colors"
             >
@@ -140,6 +156,7 @@ export default function Navbar() {
       {/* Mobile dropdown — animated via grid-rows collapse */}
       <div
         id="mobile-nav"
+        inert={!menuOpen}
         className={`md:hidden grid transition-[grid-template-rows] duration-200 ease-out ${
           menuOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
         }`}

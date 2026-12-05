@@ -62,7 +62,6 @@ body {
 
 a {
   color: inherit;
-  text-decoration: none;
 }
 
 html {
@@ -103,26 +102,6 @@ html {
   will-change: transform, opacity;
 }
 
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.hero-title {
-  animation: fadeInUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.hero-scroll-cue {
-  animation: fadeInUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: 2s;
-}
-
 /* ── Featured shelves marquee ── */
 @keyframes marquee {
   from {
@@ -139,11 +118,15 @@ html {
 }
 
 .marquee:hover,
-.marquee:focus-within {
+.featured-shelves-link:focus-within .marquee {
   animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .wave-spine {
+    animation: none;
+    will-change: auto;
+  }
   .marquee {
     animation: none;
   }

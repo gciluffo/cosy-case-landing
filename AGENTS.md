@@ -104,9 +104,7 @@ Always use these exact URLs. Also exported from `src/utils/getStoreUrl.ts`.
 
 Defined in `src/styles/globals.css`:
 
-- `.wave-spine` — `waveSettle` keyframe: staggered bounce-settle for Hero spine images
-- `.hero-title` — `fadeInUp` keyframe: used on hero headline, subheadline, and store badges (each with an increasing `animationDelay`)
-- `.hero-scroll-cue` — `fadeInUp` with 2s delay
+- `.wave-spine` — `waveSettle` keyframe: staggered bounce-settle for Hero spine images, disabled under `prefers-reduced-motion`
 - `.marquee` — `marquee` keyframe: seamless -50% horizontal loop for FeaturedShelvesRail; pauses on hover/focus, disabled under `prefers-reduced-motion`
 
 ---
@@ -133,6 +131,15 @@ The page deliberately alternates warm surfaces for visual rhythm. Do not flatten
 - Structured data: `SoftwareApplication` + `WebSite` in `index.tsx`; `FAQPage` from `src/utils/faq.ts` on both `/` and `/faq/` (keep on both, even if the FAQ section is not visible); `CollectionPage` on `/featured-bookshelves/`
 - Every page needs exactly one `<h1>`; `/faq/` and `/contact/` render their own page header above the reused section component
 - Page `<title>`: `CosyCase – Digital Bookshelf & Book Tracker App`
+
+---
+
+## Deployment
+
+Follow `docs/aws-deployment.md` for verified AWS resources and repeat deploys.
+Publish only when requested. Build and upload `out/`, not the repository; preview
+the S3 sync first, then invalidate CloudFront. Do not recreate infrastructure or
+change DNS for content updates.
 
 ---
 

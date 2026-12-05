@@ -1,22 +1,14 @@
-"use client";
-import { useState } from "react";
 import { FAQS } from "@/utils/faq";
 
 function FAQItem({ q, a }: { q: string; a: string }) {
-  const [open, setOpen] = useState(false);
   return (
-    <div className="border border-[rgb(219_218_215)] rounded-xl overflow-hidden">
-      <button
-        onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between px-6 py-5 text-left hover:bg-[rgb(244_242_238)] transition-colors"
-        aria-expanded={open}
-      >
+    <details className="group border border-[rgb(219_218_215)] rounded-xl overflow-hidden">
+      <summary className="flex items-center justify-between px-6 py-5 text-left cursor-pointer hover:bg-[rgb(244_242_238)] transition-colors [&::-webkit-details-marker]:hidden">
         <span className="text-sm font-semibold text-[rgb(36_36_33)] pr-4">
           {q}
         </span>
         <span
-          className="flex-shrink-0 w-7 h-7 rounded-full bg-[rgb(255_250_245)] border border-[rgb(255_242_229)] flex items-center justify-center text-[rgb(231_129_40)] transition-transform duration-200"
-          style={{ transform: open ? "rotate(45deg)" : "none" }}
+          className="flex-shrink-0 w-7 h-7 rounded-full bg-[rgb(255_250_245)] border border-[rgb(255_242_229)] flex items-center justify-center text-[rgb(231_129_40)] transition-transform duration-200 group-open:rotate-45"
           aria-hidden
         >
           <svg
@@ -31,13 +23,11 @@ function FAQItem({ q, a }: { q: string; a: string }) {
             <path d="M12 5v14M5 12h14" />
           </svg>
         </span>
-      </button>
-      {open && (
-        <div className="px-6 pb-5 text-sm text-[rgb(139_138_134)] leading-relaxed border-t border-[rgb(219_218_215)] pt-4">
-          {a}
-        </div>
-      )}
-    </div>
+      </summary>
+      <div className="px-6 pb-5 text-sm text-[rgb(139_138_134)] leading-relaxed border-t border-[rgb(219_218_215)] pt-4">
+        {a}
+      </div>
+    </details>
   );
 }
 

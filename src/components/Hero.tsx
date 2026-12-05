@@ -394,6 +394,9 @@ const M_PAD_X = 30;
 const M_SHELF1_SPINES = SPINES.slice(0, 15);
 const M_SHELF2_SPINES = SPINES.slice(12, 24);
 const M_SHELF2_DELAY = M_SHELF1_SPINES.length * 65 + 100;
+const MOBILE_SPINES = new Set(
+  [...M_SHELF1_SPINES, ...M_SHELF2_SPINES].map((spine) => spine.file),
+);
 
 interface ShelfRowsProps {
   shelf1Spines: (typeof SPINES)[number][];
@@ -442,11 +445,14 @@ function ShelfRows({
               return (
                 <Image
                   key={spine.file}
-                  src={`/spines/${spine.file}`}
+                  // Static export serves these WebPs as-is, sized for up to 3× the desktop display height.
+                  src={`/spines/hero/${spine.file.replace(/\.jpg$/, ".webp")}`}
                   alt=""
                   width={displayW}
                   height={scaledH}
-                  loading="eager"
+                  // Lazy loading skips desktop-only spines when their shelf is hidden on mobile.
+                  loading={MOBILE_SPINES.has(spine.file) ? "eager" : "lazy"}
+                  fetchPriority="low"
                   className="wave-spine shrink-0 select-none self-end"
                   style={{
                     width: displayW,
@@ -465,8 +471,6 @@ function ShelfRows({
 }
 
 export default function Hero() {
-  const titleDelay = D_SHELF2_DELAY + SHELF2_SPINES.length * 65 + 200;
-
   return (
     <section
       className="relative flex flex-col items-center justify-center overflow-hidden"
@@ -511,24 +515,18 @@ export default function Hero() {
       {/* ── Title ──────────────────────────────────────────────────────── */}
       <div className="mt-8 sm:mt-10 text-center px-4">
         <h1
-          className="hero-title text-3xl sm:text-5xl lg:text-6xl font-bold text-[rgb(36_36_33)] leading-tight"
-          style={{
-            fontFamily: "var(--font-heading)",
-            animationDelay: `${titleDelay}ms`,
-          }}
+          className="text-3xl sm:text-5xl lg:text-6xl font-bold text-[rgb(36_36_33)] leading-tight"
+          style={{ fontFamily: "var(--font-heading)" }}
         >
           A digital bookshelf for every book you love.
         </h1>
-        <p
-          className="hero-title mt-3 text-sm sm:text-base text-[rgb(139_138_134)] tracking-wide"
-          style={{ animationDelay: `${titleDelay + 250}ms` }}
-        >
-          See your books lined up by their real spines. Make a shelf for what
-          you own, what you&rsquo;ve read, or what you want to read next.
+        <p className="mt-3 text-sm sm:text-base text-[rgb(139_138_134)] tracking-wide">
+          See your books lined up by their real spines. Free to download on
+          iPhone, iPad, and Android.
         </p>
         <div
-          className="hero-title mt-6 flex items-center justify-center gap-3 flex-wrap"
-          style={{ animationDelay: `${titleDelay + 450}ms` }}
+          id="download"
+          className="mt-6 flex scroll-mt-20 items-center justify-center gap-3 flex-wrap"
         >
           <a
             href="https://apps.apple.com/app/apple-store/id6747253733"
@@ -542,6 +540,7 @@ export default function Hero() {
               alt="Download on the App Store"
               width={130}
               height={43}
+              loading="eager"
             />
           </a>
           <a
@@ -556,6 +555,7 @@ export default function Hero() {
               alt="Get it on Google Play"
               width={146}
               height={43}
+              loading="eager"
             />
           </a>
         </div>
