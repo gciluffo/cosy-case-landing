@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Fragment, useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 
 const FEATURES = [
   {
@@ -62,7 +62,7 @@ export default function BookshelfShowcase() {
   const [scrollIndex, setScrollIndex] = useState(0);
 
   const photoTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const blockRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const blockRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   // Independent photo rotation timer — 3s
   const restartPhotoTimer = () => {
@@ -130,16 +130,12 @@ export default function BookshelfShowcase() {
           <div className="flex flex-col gap-1">
             {FEATURES.map((f, i) => {
               const active = i === scrollIndex;
+              const isShelf = i === 0;
               const featureButton = (
                 <button
-                  ref={(el) => {
-                    blockRefs.current[i] = el;
-                  }}
                   onClick={() => handleBlockClick(i)}
-                  className={`text-left rounded-2xl px-6 py-5 transition-colors duration-300 border cursor-pointer ${
-                    active
-                      ? "border-[rgb(231_129_40)] bg-[rgb(255_250_245)]"
-                      : "border-transparent hover:bg-[rgb(244_242_238)]"
+                  className={`block w-full cursor-pointer rounded-2xl px-6 pt-5 text-left ${
+                    isShelf ? "pb-2" : "pb-5"
                   }`}
                 >
                   <span
@@ -188,17 +184,29 @@ export default function BookshelfShowcase() {
                 </button>
               );
               return (
-                <Fragment key={f.label}>
+                <div
+                  key={f.label}
+                  ref={(el) => {
+                    blockRefs.current[i] = el;
+                  }}
+                  className={`rounded-2xl border transition-colors duration-300 ${
+                    active
+                      ? "border-[rgb(231_129_40)] bg-[rgb(255_250_245)]"
+                      : "border-transparent hover:bg-[rgb(244_242_238)]"
+                  }`}
+                >
                   {featureButton}
-                  {i === 0 && (
-                    <Link
-                      href="/book-tracker-app/"
-                      className="self-start px-6 py-2 text-sm font-semibold text-charcoal underline decoration-orange decoration-2 underline-offset-4"
-                    >
-                      See how to track the books you read
-                    </Link>
+                  {isShelf && (
+                    <div className="px-6 pb-3">
+                      <Link
+                        href="/book-tracker-app/"
+                        className="inline-block py-2 text-sm font-semibold text-charcoal underline decoration-orange decoration-2 underline-offset-4"
+                      >
+                        See how to track the books you read
+                      </Link>
+                    </div>
                   )}
-                </Fragment>
+                </div>
               );
             })}
             <p className="px-6 pt-4 text-sm text-charcoal">
