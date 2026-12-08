@@ -6,14 +6,14 @@ const FEATURES = [
   {
     label: "Your Shelf",
     heading: "A book tracker that looks like your bookshelf",
-    body: "See your books lined up by their spines, keep a reading log, and build a to-be-read (TBR) shelf for what you want to pick up next.",
+    body: "With the CosyCase virtual bookshelf app, you can see your books lined up by their spines, keep a reading log, and build a to-be-read (TBR) shelf.",
     bullets: [
       "Mark books as currently reading, finished, or want to read",
       "Revisit finished books in your reading history",
       "Arrange books in any order you like",
     ],
     screenshot: "/screenshots/bookshelf.webp",
-    alt: "CosyCase digital bookshelf",
+    alt: "CosyCase virtual bookshelf with real book spines lined up on wooden shelves",
   },
   {
     label: "Spines",
@@ -122,6 +122,12 @@ export default function BookshelfShowcase() {
           >
             See what your digital bookshelf can look like.
           </h2>
+          <Link
+            href="/book-tracker-app/"
+            className="mt-4 inline-block font-semibold text-charcoal underline! decoration-orange decoration-2 underline-offset-4"
+          >
+            Explore the CosyCase book tracker
+          </Link>
         </div>
 
         {/* items-center vertically centers the phone against the left column */}

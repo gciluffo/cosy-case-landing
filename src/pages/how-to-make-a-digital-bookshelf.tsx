@@ -106,7 +106,7 @@ function GuideArticle() {
                   e.currentTarget.style.color = "";
                 }}
               >
-                Scan a bookshelf from a photo
+                Scan your bookshelf with your phone
               </a>
             </li>
             <li>
@@ -132,22 +132,7 @@ function GuideArticle() {
         </nav>
       </header>
 
-      <GuideStep
-        shaded
-        media={
-          <figure>
-            <Image
-              src={shelfPhoto}
-              alt="A stack of books on a shelf at home"
-              className={photoClass}
-            />
-            <figcaption className="mt-2 text-sm text-charcoal">
-              In my apartment I currently do not have a bookshelf so I have this
-              sad corner of books stacked up instead.
-            </figcaption>
-          </figure>
-        }
-      >
+      <GuideStep shaded>
         <h2>1. Pick a shelf to start with</h2>
         <p>
           Start with one row, a favourite series, or the stack by your bed. If
@@ -158,18 +143,28 @@ function GuideArticle() {
       </GuideStep>
       <GuideStep
         media={
-          <figure>
-            <Image
-              src={scanResults}
-              alt="CosyCase showing books detected in a bookshelf scan"
-              className={appScreenClass}
-            />
-            <figcaption className="mx-auto mt-3 max-w-72 text-sm leading-relaxed text-charcoal">
-              Review the matches. The app automatically detects the books on
-              your shelf and crops the spine images for display on your digital
-              shelf.
-            </figcaption>
-          </figure>
+          <div className="grid grid-cols-2 gap-3">
+            <figure>
+              <Image
+                src={shelfPhoto}
+                alt="A stack of books photographed at home with the spines facing forward"
+                className={photoClass}
+              />
+              <figcaption className="mt-2 text-sm text-charcoal">
+                Start with a clear shelf photo.
+              </figcaption>
+            </figure>
+            <figure>
+              <Image
+                src={scanResults}
+                alt="CosyCase showing books detected in a bookshelf scan"
+                className={appScreenClass}
+              />
+              <figcaption className="mt-2 text-sm text-charcoal">
+                Check the suggested book matches before importing.
+              </figcaption>
+            </figure>
+          </div>
         }
       >
         <h2>2. Add books to your shelf</h2>
@@ -177,28 +172,33 @@ function GuideArticle() {
           id="scan-a-physical-shelf"
           className="mb-2 scroll-mt-20 text-xl font-semibold text-text-primary"
         >
-          Scan a bookshelf from a photo
+          How to scan your bookshelf with your phone
         </h3>
-        <p>
-          In CosyCase, open <strong>Add Books</strong> and choose{" "}
-          <strong>Bulk Scan</strong>. Take a photo or pick one from your camera
-          roll. For a tall or crowded bookcase, start with one row and get close
-          enough that you can read the smallest titles in the photo.
+        <ol className="list-decimal space-y-2 pl-6">
+          <li>
+            <strong>Open Bulk Scan.</strong> In CosyCase, tap Add Books, choose
+            Bulk Scan, and take a photo or pick one from your camera roll.
+          </li>
+          <li>
+            <strong>Photograph one row at a time.</strong> Hold your phone
+            level with the shelf and get close enough to read the smallest
+            titles. If you see glare, turn off the flash and light the shelf
+            from the side.
+          </li>
+          <li>
+            <strong>Review the matches.</strong> Check the titles and authors,
+            select the books you want, and choose a digital shelf for them.
+          </li>
+        </ol>
+        <p className="mt-4">
+          If a title is missing or the edition is wrong, skip that match and
+          search by title or author in Add Books. Shelf scans have usage limits.
         </p>
-        <p>
-          Hold your phone level with the shelf and move anything hiding the
-          lettering. If you see glare on glossy spines, turn off the flash and
-          light the shelf from the side instead.
-        </p>
-        <p>
-          Check the titles and authors in the suggested matches. Select the
-          books you want, then choose which digital shelf to add them to. If a
-          title is missing or the wrong book comes up, skip it and search by
-          title or author instead. Shelf scans have usage limits.
-        </p>
+      </GuideStep>
+      <GuideStep>
         <h3
           id="build-an-ebook-shelf"
-          className="mt-6 mb-2 scroll-mt-20 text-xl font-semibold text-text-primary"
+          className="mb-2 scroll-mt-20 text-xl font-semibold text-text-primary"
         >
           Build an ebook shelf without scanning
         </h3>
@@ -354,7 +354,7 @@ function GuideStep({
   shaded = false,
 }: {
   children: ReactNode;
-  media: ReactNode;
+  media?: ReactNode;
   shaded?: boolean;
 }) {
   return (
@@ -363,7 +363,7 @@ function GuideStep({
         <div className="max-w-[62ch] text-base leading-[1.75] text-charcoal sm:text-lg [&_h2]:mb-3 [&_h2]:text-2xl [&_h2]:leading-tight [&_h2]:font-bold [&_h2]:text-text-primary [&_h2]:[font-family:var(--font-heading)] sm:[&_h2]:text-3xl [&_p+p]:mt-4">
           {children}
         </div>
-        <div className="mx-auto w-full max-w-sm">{media}</div>
+        {media && <div className="mx-auto w-full max-w-sm">{media}</div>}
       </div>
     </section>
   );
