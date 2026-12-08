@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useEffect, useRef } from "react";
+import { Fragment, useState, useEffect, useRef } from "react";
 
 const FEATURES = [
   {
@@ -122,12 +122,6 @@ export default function BookshelfShowcase() {
           >
             See what your digital bookshelf can look like.
           </h2>
-          <Link
-            href="/book-tracker-app/"
-            className="mt-4 inline-block font-semibold text-charcoal underline! decoration-orange decoration-2 underline-offset-4"
-          >
-            Explore the CosyCase book tracker
-          </Link>
         </div>
 
         {/* items-center vertically centers the phone against the left column */}
@@ -136,9 +130,8 @@ export default function BookshelfShowcase() {
           <div className="flex flex-col gap-1">
             {FEATURES.map((f, i) => {
               const active = i === scrollIndex;
-              return (
+              const featureButton = (
                 <button
-                  key={f.label}
                   ref={(el) => {
                     blockRefs.current[i] = el;
                   }}
@@ -193,6 +186,19 @@ export default function BookshelfShowcase() {
                     ))}
                   </ul>
                 </button>
+              );
+              return (
+                <Fragment key={f.label}>
+                  {featureButton}
+                  {i === 0 && (
+                    <Link
+                      href="/book-tracker-app/"
+                      className="self-start px-6 py-2 text-sm font-semibold text-charcoal underline decoration-orange decoration-2 underline-offset-4"
+                    >
+                      See how to track the books you read
+                    </Link>
+                  )}
+                </Fragment>
               );
             })}
             <p className="px-6 pt-4 text-sm text-charcoal">
