@@ -299,6 +299,15 @@ function GuideArticle() {
           </Link>{" "}
           for keeping that history in one place.
         </p>
+        <h3 className="mt-6 mb-2 text-xl font-semibold text-text-primary">
+          Keep your book reviews on your shelf
+        </h3>
+        <p>
+          In CosyCase, your finished books stay on your shelf by their real
+          spines, and each one can carry your notes and a personal review. So
+          the shelf that shows your collection also records what you thought of
+          every book on it.
+        </p>
       </GuideStep>
       <GuideStep
         shaded
