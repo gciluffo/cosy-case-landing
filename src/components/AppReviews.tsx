@@ -1,4 +1,4 @@
-import { APP_STORE_URL } from "@/utils/getStoreUrl";
+import { APP_STORE_URL, withStoreTracking } from "@/utils/getStoreUrl";
 
 const REVIEWS = [
   {
@@ -81,7 +81,7 @@ export default function AppReviews() {
             What readers are saying
           </h2>
           <a
-            href={APP_STORE_URL}
+            href={withStoreTracking(APP_STORE_URL, "reviews")}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-4 inline-block text-sm font-semibold"

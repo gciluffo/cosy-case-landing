@@ -85,11 +85,17 @@ function GuideArticle() {
           {HEADING}
         </h1>
         <p className="mt-5 max-w-[65ch] text-lg leading-relaxed text-charcoal">
-          To make a digital bookshelf in CosyCase, scan a shelf photo, search
-          for books by title, or import a Goodreads or StoryGraph CSV. Add the
-          books to a shelf, pick their spine images, and arrange them in
-          whatever order you like. Paperbacks, ebooks, and library books can
-          sit side by side.
+          To make a digital bookshelf in{" "}
+          <Link
+            href="/"
+            className="font-semibold underline decoration-orange decoration-2 underline-offset-4"
+          >
+            CosyCase, the digital bookshelf app
+          </Link>
+          , scan a shelf photo, search for books by title, or import a
+          Goodreads or StoryGraph CSV. Add the books to a shelf, pick their
+          spine images, and arrange them in whatever order you like.
+          Paperbacks, ebooks, and library books can sit side by side.
         </p>
         <p className="mt-5 text-sm font-medium text-charcoal">By {AUTHOR}</p>
         <nav aria-label="Choose how to start" className="mt-6 text-charcoal">
@@ -283,7 +289,15 @@ function GuideArticle() {
         <p>
           Mark books as want to read, currently reading, or finished. Your
           reading history lets you look back on what you&rsquo;ve read, and you
-          can add notes or a review while a book is still fresh.
+          can add notes or a review while a book is still fresh. CosyCase also
+          works as a{" "}
+          <Link
+            href="/book-tracker-app/"
+            className="font-semibold underline decoration-orange decoration-2 underline-offset-4"
+          >
+            book tracker app
+          </Link>{" "}
+          for keeping that history in one place.
         </p>
       </GuideStep>
       <GuideStep

@@ -130,12 +130,19 @@ export default function FeaturedBookshelves({
               className="text-3xl sm:text-4xl lg:text-5xl font-bold text-text-primary mb-4"
               style={{ fontFamily: "var(--font-heading)" }}
             >
-              Featured Bookshelves
+              Digital Bookshelf Ideas from CosyCase Readers
             </h1>
             <p className="max-w-2xl mx-auto text-base sm:text-lg text-text-secondary leading-relaxed">
               Get digital bookshelf ideas from CosyCase readers. Try stacking a
               favourite series, lining up real spines on floating shelves, or
-              tucking a little decoration at the end of a row.
+              tucking a little decoration at the end of a row. Want your own?{" "}
+              <Link
+                href="/how-to-make-a-digital-bookshelf/"
+                className="font-semibold underline decoration-orange decoration-2 underline-offset-4"
+              >
+                Learn how to make a digital bookshelf
+              </Link>
+              .
             </p>
           </header>
 

@@ -49,8 +49,14 @@ export default function BookTrackerApp() {
               </h1>
               <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-charcoal">
                 Remember what you’ve read, save what you want to read next, and
-                watch your collection grow spine by spine. CosyCase is free to
-                download on iOS and Android.
+                watch your collection grow spine by spine. CosyCase, a{" "}
+                <Link
+                  href="/"
+                  className="font-semibold underline decoration-orange decoration-2 underline-offset-4"
+                >
+                  digital bookshelf app
+                </Link>
+                , is free to download on iOS and Android.
               </p>
               <StoreBadges className="mt-6 flex flex-wrap items-center gap-3" />
             </div>

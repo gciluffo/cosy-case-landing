@@ -1,11 +1,15 @@
 import Image from "next/image";
-import { APP_STORE_URL, PLAY_STORE_URL } from "@/utils/getStoreUrl";
+import {
+  APP_STORE_URL,
+  PLAY_STORE_URL,
+  withStoreTracking,
+} from "@/utils/getStoreUrl";
 
 export function StoreBadges({ className }: { className: string }) {
   return (
     <div className={className}>
       <a
-        href={APP_STORE_URL}
+        href={withStoreTracking(APP_STORE_URL, "store_badges")}
         target="_blank"
         rel="noopener noreferrer"
         className="transition-opacity hover:opacity-80"
@@ -13,7 +17,7 @@ export function StoreBadges({ className }: { className: string }) {
         <Image src="/app-store-badge.svg" alt="Download on the App Store" width={140} height={47} />
       </a>
       <a
-        href={PLAY_STORE_URL}
+        href={withStoreTracking(PLAY_STORE_URL, "store_badges")}
         target="_blank"
         rel="noopener noreferrer"
         className="transition-opacity hover:opacity-80"

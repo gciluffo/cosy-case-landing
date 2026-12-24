@@ -43,6 +43,14 @@ const softwareApplicationSchema = {
     price: "0",
     priceCurrency: "USD",
   },
+  inLanguage: "en",
+  featureList: [
+    "Digital bookshelf with real book spines",
+    "Scan a physical bookshelf to import books",
+    "Book tracker: want to read, currently reading, finished",
+    "Reading challenges and personal reviews",
+    "Share your shelf and follow friends' bookshelves",
+  ],
 };
 
 const websiteSchema = {

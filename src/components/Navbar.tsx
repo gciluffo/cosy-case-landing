@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { getStoreUrl } from "@/utils/getStoreUrl";
+import { getTrackedStoreUrl } from "@/utils/getStoreUrl";
 import Link from "next/link";
 import { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import { useRouter } from "next/router";
@@ -10,6 +10,7 @@ const NAV_LINKS = [
 
 const DOWNLOAD_FALLBACK = "/#download";
 const getServerDownloadUrl = () => DOWNLOAD_FALLBACK;
+const getClientDownloadUrl = () => getTrackedStoreUrl("navbar");
 // The user agent is fixed for the lifetime of the page.
 const subscribeToUserAgent = () => () => {};
 
@@ -20,7 +21,7 @@ export default function Navbar() {
   const { pathname } = useRouter();
   const downloadUrl = useSyncExternalStore(
     subscribeToUserAgent,
-    getStoreUrl,
+    getClientDownloadUrl,
     getServerDownloadUrl,
   );
 

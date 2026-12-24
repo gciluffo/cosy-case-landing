@@ -1,16 +1,33 @@
 import Link from "next/link";
 
+const FOOTER_LINKS = [
+  { label: "Book Tracker App", href: "/book-tracker-app/" },
+  { label: "How to Make a Digital Bookshelf", href: "/how-to-make-a-digital-bookshelf/" },
+  { label: "Featured Bookshelves", href: "/featured-bookshelves/" },
+  { label: "FAQ", href: "/faq/" },
+  { label: "Contact", href: "/contact/" },
+];
+
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="bg-[rgb(17_16_14)] text-white py-6">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <nav
+          aria-label="Footer"
+          className="flex flex-wrap justify-center gap-x-6 gap-y-2 pb-5"
+        >
+          {FOOTER_LINKS.map(({ label, href }) => (
+            <Link
+              key={href}
+              href={href}
+              className="text-xs text-text-inverse underline decoration-orange underline-offset-4"
+            >
+              {label}
+            </Link>
+          ))}
+        </nav>
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
-          <Link href="/faq/" className="text-xs">
-            <span className="text-text-inverse underline decoration-orange underline-offset-4">
-              CosyCase FAQ
-            </span>
-          </Link>
           <p className="text-xs text-[rgb(139_138_134)]">
             © {year} CosyCase. All rights reserved.
           </p>

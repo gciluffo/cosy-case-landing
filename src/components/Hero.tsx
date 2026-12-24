@@ -1,4 +1,9 @@
 import Image from "next/image";
+import {
+  APP_STORE_URL,
+  PLAY_STORE_URL,
+  withStoreTracking,
+} from "@/utils/getStoreUrl";
 
 // ── spine image data ─────────────────────────────────────────────────────────
 // w/h from filename. hScale adds deterministic height variance (0.87-1.0).
@@ -529,7 +534,7 @@ export default function Hero() {
           className="mt-6 flex scroll-mt-20 items-center justify-center gap-3 flex-wrap"
         >
           <a
-            href="https://apps.apple.com/app/apple-store/id6747253733"
+            href={withStoreTracking(APP_STORE_URL, "hero")}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Download on the App Store"
@@ -544,7 +549,7 @@ export default function Hero() {
             />
           </a>
           <a
-            href="https://play.google.com/store/apps/details?id=com.gciluffo.cosycase"
+            href={withStoreTracking(PLAY_STORE_URL, "hero")}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Get it on Google Play"
